@@ -1,0 +1,49 @@
+Q1
+
+import javax.swing.*;
+import java.awt.*;
+public class Slip4Q1 extends JFrame implements Runnable {
+ JLabel label;
+ boolean visible = true;
+ Slip4Q1() {
+ label = new JLabel("BLINKING TEXT", SwingConstants.CENTER);
+ label.setFont(new Font("Arial", Font.BOLD, 30));
+ add(label);
+ setSize(400, 200);
+ setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ new Thread(this).start();
+ }
+ public void run() {
+ while (true) {
+ label.setVisible(visible = !visible);
+ try { Thread.sleep(500); } catch (Exception e) {}
+ }
+ }
+ public static void main(String[] args) { new Slip4Q1(); }
+}
+
+
+Q2
+
+import java.util.*;
+public class Slip4Q2 {
+ public static void main(String[] args) {
+ HashMap<String, Integer> map = new HashMap<>();
+ // Add cities (no duplicates - HashMap handles this)
+ map.put("Pune", 20);
+ map.put("Mumbai", 22);
+ map.put("Nashik", 253);
+ map.put("Pune", 20); // duplicate - won't be added
+ System.out.println("Cities: " + map);
+ // Remove a city
+ map.remove("Nashik");
+ System.out.println("After remove: " + map);
+ // Search
+ String search = "Mumbai";
+ if (map.containsKey(search))
+ System.out.println(search + " STD: " + map.get(search));
+ else
+ System.out.println("City not found");
+ }
+}

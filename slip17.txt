@@ -1,0 +1,46 @@
+Q1
+
+import java.util.*;
+
+class CollAss7 {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        HashSet<Integer> hs = new HashSet<Integer>();
+        System.out.println("How many number you want to store- ");
+        int n = sc.nextInt();
+        System.out.println("Enter the Numbers- ");
+        for (int i = 0; i < n; i++) {
+            Integer num = sc.nextInt();
+            hs.add(num);
+        }
+        TreeSet<Integer> t = new TreeSet<Integer>(hs);
+        System.out.println(t);
+    }
+}
+
+Q2
+
+import javax.swing.*;
+import java.awt.*;
+public class Slip17Q2 extends JFrame implements Runnable {
+ JTextField tf;
+ Slip17Q2() {
+ tf = new JTextField();
+ tf.setFont(new Font("Arial", Font.PLAIN, 20));
+ JButton btn = new JButton("Start");
+ btn.addActionListener(e -> new Thread(this).start());
+ add(tf, BorderLayout.CENTER);
+ add(btn, BorderLayout.SOUTH);
+ setSize(300, 150); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public void run() {
+ for (int i = 1; i <= 100; i++) {
+ final int num = i;
+ SwingUtilities.invokeLater(() -> tf.setText(String.valueOf(num)));
+ try { Thread.sleep(100); } catch (Exception e) {}
+ }
+ }
+ public static void main(String[] args) { new Slip17Q2(); }
+}
+

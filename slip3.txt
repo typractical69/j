@@ -1,0 +1,47 @@
+Q1
+
+<!-- patient.jsp -->
+<%@ page language="java" %>
+<html><body>
+<h2>Patient Details</h2>
+<table border='1'>
+ <tr><th>PNo</th><th>PName</th><th>Address</th><th>Age</th><th>Disease</th></tr>
+ <%
+ String[][] patients = {
+ {"1","Ramesh","Pune","30","Fever"},
+ {"2","Suresh","Mumbai","45","Diabetes"},
+ {"3","Meena","Nashik","25","Cough"}
+ };
+ for(String[] p : patients) {
+ %>
+ <tr>
+ <td><%=p[0]%></td><td><%=p[1]%></td>
+ <td><%=p[2]%></td><td><%=p[3]%></td><td><%=p[4]%></td>
+ </tr>
+ <% } %>
+</table>
+</body></html>
+
+
+Q2
+
+import java.util.*;
+public class Slip3Q2 {
+ public static void main(String[] args) {
+ LinkedList<String> ll = new LinkedList<>();
+ // Add elements at end
+ ll.addLast("Java");
+ ll.addLast("Python");
+ ll.addLast("C++");
+ ll.addLast("HTML");
+ System.out.println("After adding: " + ll);
+ // Delete first element
+ ll.removeFirst();
+ System.out.println("After deleting first: " + ll);
+ // Display in reverse order
+ System.out.print("Reverse order: ");
+ Iterator<String> it = ll.descendingIterator();
+ while (it.hasNext()) System.out.print(it.next() + " ");
+ }
+}
+

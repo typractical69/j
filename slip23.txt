@@ -1,0 +1,37 @@
+Q1
+
+import java.util.Scanner;
+public class Slip23Q1 {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter a string: ");
+ String str = sc.nextLine();
+ new Thread(() -> {
+ for (char c : str.toCharArray()) {
+ if ("aeiouAEIOU".indexOf(c) != -1) {
+ System.out.println("Vowel: " + c);
+ try { Thread.sleep(3000); } catch (Exception e) {}
+ }
+ }
+ }).start();
+ }
+}
+
+
+Q2
+
+import java.util.*;
+public class Slip23Q2 {
+ public static void main(String[] args) {
+ ArrayList<String> list = new ArrayList<>();
+ for (String name : args) list.add(name);
+ System.out.println("Forward (Iterator):");
+ Iterator<String> it = list.iterator();
+ while (it.hasNext()) System.out.println(it.next());
+ System.out.println("\nBackward (ListIterator):");
+ ListIterator<String> lit = list.listIterator(list.size());
+ while (lit.hasPrevious()) System.out.println(lit.previous());
+ }
+}
+// Run: java Slip23Q2 Alice Bob Charlie
+

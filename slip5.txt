@@ -1,0 +1,58 @@
+Q1
+
+import java.util.*;
+public class Slip5Q1 {
+ public static void main(String[] args) {
+ Hashtable<String, String> ht = new Hashtable<>();
+ ht.put("9876543210", "Rahul");
+ ht.put("9123456789", "Priya");
+ ht.put("9988776655", "Suresh");
+ System.out.println("Student Details:");
+ Enumeration<String> keys = ht.keys();
+ while (keys.hasMoreElements()) {
+ String mob = keys.nextElement();
+ System.out.println("Mobile: " + mob + " -> Name: " + ht.get(mob));
+ }
+ }
+}
+
+
+Q2
+
+<!-- quiz.jsp -->
+<%@ page language="java" session="true" %>
+<html><body>
+<%
+ String[][] questions = {
+ {"What is JVM?","Java Virtual Machine","Java Visual Machine",
+ "Java Variable Method","None","A"},
+ {"Java is ___?","Compiled","Interpreted","Both","None","C"},
+ {"OOP stands for?","Object Oriented Programming","Open Order Protocol",
+ "Both","None","A"}
+ };
+ String ans = request.getParameter("answer");
+ String qStr = request.getParameter("q");
+ int q = (qStr == null) ? 0 : Integer.parseInt(qStr);
+ int score = 0;
+ String scoreStr = request.getParameter("score");
+ if(scoreStr != null) score = Integer.parseInt(scoreStr);
+ if(ans != null && qStr != null) {
+ if(ans.equals(questions[q-1][5])) score++;
+ }
+ if(q >= questions.length) {
+ out.println("<h2>Your Score: " + score + "/" + questions.length + "</h2>");
+ } else {
+ String[] row = questions[q];
+%>
+<form action='quiz.jsp' method='post'>
+ <h3><%=row[0]%></h3>
+ <input type='radio' name='answer' value='A'> <%=row[1]%><br>
+ <input type='radio' name='answer' value='B'> <%=row[2]%><br>
+ <input type='radio' name='answer' value='C'> <%=row[3]%><br>
+ <input type='radio' name='answer' value='D'> <%=row[4]%><br>
+ <input type='hidden' name='q' value='<%=q+1%>'>
+ <input type='hidden' name='score' value='<%=score%>'>
+ <input type='submit' value='Next'>
+</form>
+<% } %>
+</body></html>

@@ -1,0 +1,55 @@
+Q1
+
+import java.util.*;
+public class Slip21Q1 {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter N: ");
+ int n = sc.nextInt();
+ sc.nextLine();
+ LinkedList<String> ll = new LinkedList<>();
+ for (int i = 0; i < n; i++) {
+ System.out.print("Enter subject name: ");
+ ll.add(sc.nextLine());
+ }
+ System.out.println("Subjects:");
+ Iterator<String> it = ll.iterator();
+ while (it.hasNext())
+ System.out.println(it.next());
+ }
+}
+
+
+Q2
+
+class SharedResource {
+ int value;
+ boolean available = false;
+ synchronized void produce(int v) throws InterruptedException {
+ while (available) wait();
+ value = v;
+ available = true;
+ System.out.println("Produced: " + value);
+ notifyAll();
+ }
+ synchronized int consume() throws InterruptedException {
+ while (!available) wait();
+ available = false;
+ System.out.println("Consumed: " + value);
+ notifyAll();
+ return value;
+ }
+}
+public class Slip21Q2 {
+ public static void main(String[] args) {
+ SharedResource sr = new SharedResource();
+ new Thread(() -> {
+ for(int i=1; i<=5; i++)
+ try { sr.produce(i); Thread.sleep(500); } catch(Exception e){}
+ }).start();
+ new Thread(() -> {
+ for(int i=1; i<=5; i++)
+ try { sr.consume(); Thread.sleep(500); } catch(Exception e){}
+ }).start();
+ }
+}

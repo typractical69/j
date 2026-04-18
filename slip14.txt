@@ -1,0 +1,76 @@
+Q1
+
+import java.io.*;
+import java.util.*;
+class FileSearchThread extends Thread {
+ String filename, keyword;
+ FileSearchThread(String filename, String keyword) {
+ this.filename = filename;
+ this.keyword = keyword;
+ }
+ public void run() {
+ try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+ String line;
+ int lineNo = 0;
+ while ((line = br.readLine()) != null) {
+ lineNo++;
+ if (line.contains(keyword))
+ System.out.println("Found in " + filename + " at line " + lineNo);
+ }
+ } catch (IOException e) { System.out.println("Error: " + filename); }
+ }
+}
+public class Slip14Q1 {
+ public static void main(String[] args) throws Exception {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter search string: ");
+ String keyword = sc.nextLine();
+ File dir = new File(".");
+ for (File f : dir.listFiles((d, n) -> n.endsWith(".txt")))
+ new FileSearchThread(f.getName(), keyword).start();
+ }
+}
+
+
+Q2
+
+HTML FILE  
+<html>  
+<body>  
+<form method=post action="Slip7.jsp">  
+Enter Any Number : <Input type=text name=num>  
+<input type=submit value=Display>  
+</form>  
+</body>  
+</html> 
+
+ 
+JSP FILE:  
+<%@page contentType="text/html" pageEncoding="UTF-8">  
+<!DOCTYPE html>  
+<html>  
+<body>  
+<%! intn,rem,r; %>  
+<% n=Integer.parseInt(request.getParameter("num"));  
+if(n<10)  
+{  
+out.println("Sum of first and last digit is ");  
+%><font size=18 color=red><%= n %>  
+<%  
+}  
+else  
+{  
+rem=n%10;  
+do  
+{  
+r=n%10;  
+n=n/10;  
+}while(n>0);  
+n=rem+r;  
+out.println("Sum of first and last digit is ");  
+%><font size=18 color=red><%= n %>  
+<%  
+}  
+%>  
+</body>  
+</html>v

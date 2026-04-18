@@ -1,0 +1,73 @@
+Q1
+
+import javax.swing.*;
+import java.awt.*;
+public class Slip30Q1 extends JFrame implements Runnable {
+ int step = 0;
+ Slip30Q1() {
+ setSize(500, 350); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ new Thread(this).start();
+ }
+ public void paint(Graphics g) {
+ super.paint(g);
+ int x = 100, y = 60, w = 280, h = 50;
+ // Saffron
+ if(step >= 1) { g.setColor(new Color(255, 153, 51)); g.fillRect(x, y, w, h); }
+ // White
+ if(step >= 2) { g.setColor(Color.WHITE); g.fillRect(x, y+h, w, h); }
+ // Green
+ if(step >= 3) { g.setColor(new Color(19, 136, 8)); g.fillRect(x, y+2*h, w, h); }
+ // Ashoka Chakra
+ if(step >= 4) {
+ g.setColor(new Color(0, 0, 128));
+ g.drawOval(x+w/2-20, y+h-20, 40, 40);
+ }
+ // Flagpole
+ if(step >= 1) { g.setColor(Color.DARK_GRAY); g.fillRect(95, 55, 5, 200); }
+ }
+ public void run() {
+ for(step = 1; step <= 4; step++) {
+ repaint();
+ try { Thread.sleep(600); } catch(Exception e) {}
+ }
+ }
+ public static void main(String[] args) { new Slip30Q1(); }
+}
+
+
+Q2
+
+import java.sql.*; 
+class DB5_Teacher 
+{ 
+public static void main(String args[]) throws Exception 
+{ 
+Connection conn; 
+ResultSet rs=null; 
+try 
+{ 
+Class.forName("org.postgresql.Driver"); 
+conn=DriverManager.getConnection("JDBC:postgresql://172.16.6.1/ty1
+70","ty170",""); 
+if(conn==null) 
+System.out.println("\nConnection Failed"); 
+else  
+System.out.println("\nConnection successfully"); 
+String sq="select * from teacher where subject='Java'"; 
+PreparedStatement pst=conn.prepareStatement(sq); 
+rs=pst.executeQuery(); 
+while(rs.next()) 
+{ 
+System.out.println("Teacher ID ="+rs.getInt(1)); 
+System.out.println("Teacher Name ="+rs.getString(2)); 
+System.out.println("Teacher Subject ="+rs.getString(3)); 
+} 
+conn.close(); 
+} 
+catch(SQLException e) 
+{ 
+} 
+} 
+} 
+System.out.println(e);

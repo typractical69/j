@@ -1,0 +1,64 @@
+Q1
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+public class Slip9Q1 extends JFrame {
+ int y = 20;
+ JPanel panel;
+ Slip9Q1() {
+ JButton btn = new JButton("Start");
+ panel = new JPanel() {
+ public void paintComponent(Graphics g) {
+ super.paintComponent(g);
+ g.setColor(Color.RED);
+ g.fillOval(150, y, 30, 30);
+ }
+ };
+ panel.setPreferredSize(new Dimension(350, 400));
+ btn.addActionListener(e -> {
+ new Thread(() -> {
+ while (true) {
+ y += 5;
+ if (y > 370) y = 20;
+ panel.repaint();
+ try { Thread.sleep(50); } catch (Exception ex) {}
+ }
+ }).start();
+ });
+ add(panel, BorderLayout.CENTER);
+ add(btn, BorderLayout.SOUTH);
+ pack(); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public static void main(String[] args) { new Slip9Q1(); }
+}
+
+
+Q2
+
+// HelloBean.java
+public class HelloBean {
+ private String message;
+ public void setMessage(String msg) { this.message = msg; }
+ public String getMessage() { return message; }
+ public void displayMessage() { System.out.println(message); }
+}
+
+// applicationContext.xml
+// <bean id='helloBean' class='HelloBean'>
+// <property name='message' value="If you can't explain it simply,
+// you don't understand it well enough"/>
+// </bean>
+
+// MainApp.java
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+public class MainApp {
+ public static void main(String[] args) {
+ ApplicationContext ctx =
+ new ClassPathXmlApplicationContext("applicationContext.xml");
+ HelloBean bean = (HelloBean) ctx.getBean("helloBean");
+ bean.displayMessage();
+ }
+}

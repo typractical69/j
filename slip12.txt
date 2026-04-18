@@ -1,0 +1,58 @@
+Q1
+
+<!-- perfect_check.jsp (included file) -->
+<%@ page language="java" %>
+<%
+ int n = Integer.parseInt(request.getParameter("num"));
+ int sum = 0;
+ for(int i = 1; i < n; i++) if(n % i == 0) sum += i;
+ String result = (sum == n) ? n + " is a Perfect Number" : n + " is NOT Perfect";
+%>
+<b><%=result%></b>
+
+<!-- index.jsp (main file) -->
+<%@ page language="java" %>
+<html><body>
+<form method='post'>
+ Enter Number: <input type='text' name='num'>
+ <input type='submit' value='Check'>
+</form>
+<%
+ String n = request.getParameter("num");
+ if(n != null && !n.isEmpty()) {
+%>
+ <%@ include file="perfect_check.jsp" %>
+<% } %>
+</body></html>
+
+
+Q2
+
+import javax.swing.*;
+import java.sql.*;
+public class Slip12Q2 extends JFrame {
+ Slip12Q2() {
+ try {
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ Connection con = DriverManager.getConnection(
+ "jdbc:mysql://localhost/testdb", "root", "password");
+ Statement st = con.createStatement();
+ st.execute("CREATE TABLE IF NOT EXISTS PROJECT(" +
+ "project_id INT PRIMARY KEY, Project_name VARCHAR(50)," +
+ "Project_description VARCHAR(100), Project_Status VARCHAR(20))");
+ st.execute("INSERT IGNORE INTO PROJECT VALUES(1,'ERP','Enterprise Resource Planning','Active')");
+ st.execute("INSERT IGNORE INTO PROJECT VALUES(2,'CRM','Customer Relationship Mgmt','Done')");
+ ResultSet rs = st.executeQuery("SELECT * FROM PROJECT");
+ String[] cols = {"ID","Name","Description","Status"};
+ java.util.Vector<Object[]> data = new java.util.Vector<>();
+ while(rs.next())
+ data.add(new Object[]{rs.getInt(1),rs.getString(2),rs.getString(3),rs.getString(4)});
+ Object[][] tableData = data.toArray(new Object[0][]);
+ add(new JScrollPane(new JTable(tableData, cols)));
+ con.close();
+ } catch(Exception e) { e.printStackTrace(); }
+ setSize(600, 300); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public static void main(String[] args) { new Slip12Q2(); }
+}

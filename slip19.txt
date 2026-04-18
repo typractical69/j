@@ -1,0 +1,50 @@
+Q1
+
+import java.util.*;
+public class Slip19Q1 {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ System.out.print("Enter N: ");
+ int n = sc.nextInt();
+ LinkedList<Integer> ll = new LinkedList<>();
+ for (int i = 0; i < n; i++) {
+ System.out.print("Enter integer: ");
+ ll.add(sc.nextInt());
+ }
+ System.out.print("Negative integers: ");
+ for (int x : ll)
+ if (x < 0) System.out.print(x + " ");
+ }
+}
+
+
+Q2
+
+// LoginServlet.java
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.*;
+import java.sql.*;
+public class LoginServlet extends HttpServlet {
+ public void doPost(HttpServletRequest req, HttpServletResponse res)
+ throws IOException, ServletException {
+ res.setContentType("text/html");
+ PrintWriter out = res.getWriter();
+ String user = req.getParameter("username");
+ String pass = req.getParameter("password");
+ try {
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ Connection con = DriverManager.getConnection(
+ "jdbc:mysql://localhost/testdb", "root", "password");
+ PreparedStatement ps = con.prepareStatement(
+ "SELECT * FROM users WHERE username=? AND password=?");
+ ps.setString(1, user); ps.setString(2, pass);
+ ResultSet rs = ps.executeQuery();
+ if (rs.next())
+ out.println("<h2>Welcome, " + user + "!</h2>");
+ else
+ out.println("<h2 style='color:red'>Invalid credentials!</h2>");
+ con.close();
+ } catch (Exception e) { out.println(e.getMessage()); }
+ }
+}

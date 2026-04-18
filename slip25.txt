@@ -1,0 +1,67 @@
+Q1
+
+<!DOCTYPE html>  
+<html>  
+<head>  
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">  
+</head>  
+<body>  
+<form action="Slip29.jsp" method="post">  
+Name : <input type="text" name="name">  
+Age : <input type="text" name="age">  
+<input type="submit" value="Check">  
+</form>  
+</body>  
+</html>  
+
+JSP FILE:  
+<%@page contentType="text/html" pageEncoding="UTF-8"%>  
+<!DOCTYPE html>  
+<%  
+String name = request.getParameter("name");  
+int age = Integer.parseInt(request.getParameter("age"));  
+if(age >=18)  
+{  
+out.println(name + "\nAllowed to vote");  
+}  
+else  
+{  
+out.println(name + "\nNot allowed to vote");  
+}  
+%>
+
+Q2
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+public class Slip25Q2 extends JFrame implements ActionListener {
+ JTextField tQuery;
+ JButton btnCreate, btnAlter, btnDrop;
+ Connection con;
+ Slip25Q2() throws Exception {
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ con = DriverManager.getConnection(
+ "jdbc:mysql://localhost/testdb", "root", "password");
+ setLayout(new FlowLayout());
+ add(new JLabel("Type Your DDL Query Here:"));
+ tQuery = new JTextField(20); add(tQuery);
+ btnCreate = new JButton("Create Table"); add(btnCreate);
+ btnAlter = new JButton("Alter Table"); add(btnAlter);
+ btnDrop = new JButton("Drop Table"); add(btnDrop);
+ btnCreate.addActionListener(this);
+ btnAlter.addActionListener(this);
+ btnDrop.addActionListener(this);
+ setSize(400, 200); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public void actionPerformed(ActionEvent e) {
+ try {
+ con.createStatement().execute(tQuery.getText());
+ JOptionPane.showMessageDialog(this, "Query Executed Successfully!");
+ } catch (Exception ex) { JOptionPane.showMessageDialog(this, ex.getMessage()); }
+ }
+ public static void main(String[] args) throws Exception { new Slip25Q2(); }
+}
+

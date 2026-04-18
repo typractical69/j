@@ -1,0 +1,62 @@
+Q1
+
+// DateBean.java
+import java.util.Date;
+public class DateBean {
+ public String getCurrentDate() {
+ return new Date().toString();
+ }
+}
+
+// applicationContext.xml
+// <bean id='dateBean' class='DateBean'/>
+
+// MainApp.java
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+public class MainApp {
+ public static void main(String[] args) {
+ ApplicationContext ctx =
+ new ClassPathXmlApplicationContext("applicationContext.xml");
+ DateBean db = (DateBean) ctx.getBean("dateBean");
+ System.out.println("Current Date: " + db.getCurrentDate());
+ }
+}
+
+
+Q2
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+public class Slip10Q2 extends JFrame implements ActionListener {
+ JTextField tRNo, tSName, tPer;
+ JButton btn;
+ Slip10Q2() {
+ setLayout(new GridLayout(4, 2, 5, 5));
+ add(new JLabel("RNo:")); tRNo = new JTextField(); add(tRNo);
+ add(new JLabel("SName:")); tSName = new JTextField(); add(tSName);
+ add(new JLabel("Per:")); tPer = new JTextField(); add(tPer);
+ btn = new JButton("Fetch First Record"); add(btn);
+ btn.addActionListener(this);
+ setSize(400, 200); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public void actionPerformed(ActionEvent e) {
+ try {
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ Connection con = DriverManager.getConnection(
+ "jdbc:mysql://localhost/testdb", "root", "password");
+ ResultSet rs = con.createStatement().executeQuery(
+ "SELECT * FROM Student LIMIT 1");
+ if (rs.next()) {
+ tRNo.setText(String.valueOf(rs.getInt("RNo")));
+ tSName.setText(rs.getString("SName"));
+ tPer.setText(String.valueOf(rs.getDouble("Per")));
+ }
+ con.close();
+ } catch (Exception ex) { JOptionPane.showMessageDialog(this, ex.getMessage()); }
+ }
+ public static void main(String[] args) { new Slip10Q2(); }
+}

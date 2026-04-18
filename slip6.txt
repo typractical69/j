@@ -1,0 +1,58 @@
+Q1
+import java.util.*;
+import java.util.Collections;
+
+class CollAss5 {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        HashSet<Integer> hs = new HashSet<Integer>();
+        System.out.println("How many number you want to store:");
+        int n = sc.nextInt();
+        System.out.println("Enter the Numbers- ");
+        for (int i = 0; i < n; i++) {
+            Integer num = sc.nextInt();
+            hs.add(num);
+        }
+        TreeSet<Integer> t = new TreeSet<Integer>(hs);
+        System.out.println(t);
+        ArrayList<Integer> a = new ArrayList<Integer>(t);
+        System.out.println("Enter the element you want to search:");
+        int num = sc.nextInt();
+        int index = Collections.binarySearch(a, num);
+        System.out.println("The number present at index " + index);
+        // System.out.println("The "+num+" present at index "+index);
+    }
+}
+
+
+
+Q2
+
+import javax.swing.*;
+import java.awt.*;
+public class Slip6Q2 extends JFrame implements Runnable {
+ String color = "RED";
+ JLabel lbl;
+ Slip6Q2() {
+ lbl = new JLabel("", SwingConstants.CENTER);
+ lbl.setFont(new Font("Arial", Font.BOLD, 40));
+ add(lbl);
+ setSize(300, 200); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ new Thread(this).start();
+ }
+ public void run() {
+ String[] colors = {"RED", "GREEN", "YELLOW"};
+ Color[] clrs = {Color.RED, Color.GREEN, Color.YELLOW};
+ int[] delays = {3000, 3000, 1000};
+ int i = 0;
+ while (true) {
+ lbl.setText(colors[i]);
+ lbl.setForeground(clrs[i]);
+ try { Thread.sleep(delays[i]); } catch (Exception e) {}
+ i = (i + 1) % 3;
+ }
+ }
+ public static void main(String[] args) { new Slip6Q2(); }
+}
+

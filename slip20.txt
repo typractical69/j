@@ -1,0 +1,85 @@
+Q1
+
+NumberWord.html  
+<html>  
+<body>  
+<form method=get action="NumberWord.jsp">  
+Enter Any Number : <input type=text name=num><br><br>  
+<input type=submit value="Display">  
+</form>  
+<body>  
+</html>  
+
+NumberWord.jsp 
+ 
+<html>  
+<body>  
+<font color=red>  
+<%! int i,n;  
+String s1;  
+%>  
+<%   s1=request.getParameter("num");  
+n=s1.length();  
+i=0;  
+do  
+{  
+char ch=s1.charAt(i);  
+switch(ch)  
+{  
+case '0': out.println("Zero  ");break;  
+case '1': out.println("One  ");break;  
+case '2': out.println("Two  ");break;  
+case '3': out.println("Three  ");break;  
+case '4': out.println("Four ");break;  
+case '5': out.println("Five  ");break;  
+case '6': out.println("Six  ");break;  
+case '7': out.println("Seven  ");break;  
+case '8': out.println("Eight  ");break;  
+case '9': out.println("Nine  ");break;  
+}  
+i++;  
+}while(i<n);  
+%>  
+</font>  
+</body>  
+</html>
+
+Q2
+
+import javax.swing.*;
+import java.awt.*;
+public class Slip20Q2 extends JFrame implements Runnable {
+ int step = 0;
+ Slip20Q2() {
+ setSize(400, 400); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ new Thread(this).start();
+ }
+ public void paint(Graphics g) {
+ super.paint(g);
+ g.setColor(Color.ORANGE);
+ // Base
+ if(step >= 1) g.fillRect(100, 280, 200, 80);
+ // Pillars
+ if(step >= 2) {
+ g.setColor(Color.YELLOW);
+ g.fillRect(120, 200, 20, 80);
+ g.fillRect(260, 200, 20, 80);
+ }
+ // Roof
+ if(step >= 3) {
+ g.setColor(Color.RED);
+ int[] xp = {80, 200, 320};
+ int[] yp = {200, 120, 200};
+ g.fillPolygon(xp, yp, 3);
+ }
+ }
+ public void run() {
+ for (step = 1; step <= 3; step++) {
+ repaint();
+ try { Thread.sleep(800); } catch (Exception e) {}
+ }
+ }
+ public static void main(String[] args) { new Slip20Q2(); }
+}
+

@@ -1,0 +1,61 @@
+Q1
+
+class Thread3Priority {
+    public static void main(String args[]) {
+        String s;
+        int p;
+        Thread t = Thread.currentThread();
+        s = t.getName();
+        System.out.println("Current Thread Name=" + s);
+        p = t.getPriority();
+        System.out.println("Current Thread Priority=" + p);
+        t.setName("My Thread");
+        s = t.getName();
+        System.out.println("Changed Thread Name=" + s);
+    }
+}
+
+
+Q2
+
+JAVA Code
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class count extends HttpServlet {
+    static int count = 0, c2 = 0;
+
+public void doGet(HttpServletRequest request, HttpServletResponse response) throws  
+ServletException, IOException   
+{  
+response.setContentType("text/html");  
+PrintWriter out = response.getWriter();  
+String name=request.getParameter("t1");  
+Cookie c1=new Cookie("count",String.valueOf(count));  
+c2=Integer.parseInt(c1.getValue());  
+if(c2==0)  
+{  
+    out.println("Welcome="+name);  
+}  
+   
+count++;  
+else  
+{  
+c1=new Cookie("count",String.valueOf(count));     
+count++;  
+out.println("Welcome="+name+"\t"+count);      
+}  
+}
+}
+
+
+HTML Code
+
+<html><body><form action="http://localhost:8080/serv/count"method="get">Username:<
+input type = "text"name="t1"><input type="submit" >  
+</form>  
+</body>  
+</html>
+

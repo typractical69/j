@@ -1,0 +1,43 @@
+Q1
+
+import javax.swing.*;
+import java.sql.*;
+public class Slip27Q1 extends JFrame {
+ Slip27Q1() throws Exception {
+ Class.forName("com.mysql.cj.jdbc.Driver");
+ Connection con = DriverManager.getConnection(
+ "jdbc:mysql://localhost/testdb", "root", "password");
+ ResultSet rs = con.createStatement().executeQuery(
+ "SELECT * FROM College");
+ String[] cols = {"CID", "CName", "Address", "Year"};
+ java.util.Vector<Object[]> rows = new java.util.Vector<>();
+ while (rs.next())
+ rows.add(new Object[]{rs.getInt(1), rs.getString(2),
+ rs.getString(3), rs.getInt(4)});
+ add(new JScrollPane(new JTable(rows.toArray(new Object[0][]), cols)));
+ con.close();
+ setSize(600, 300); setVisible(true);
+ setDefaultCloseOperation(EXIT_ON_CLOSE);
+ }
+ public static void main(String[] args) throws Exception { new Slip27Q1(); }
+}
+
+
+Q2
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.*;
+public class SessionServlet extends HttpServlet {
+ public void doGet(HttpServletRequest req, HttpServletResponse res)
+ throws IOException, ServletException {
+ res.setContentType("text/html");
+ PrintWriter out = res.getWriter();
+ HttpSession session = req.getSession();
+ // Set max inactive interval to 60 seconds
+ session.setMaxInactiveInterval(60);
+ out.println("<h2>Session timeout set to " +
+ session.getMaxInactiveInterval() + " seconds.</h2>");
+ out.println("Session ID: " + session.getId());
+ }
+}
